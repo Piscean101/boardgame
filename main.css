@@ -1,6 +1,14 @@
 :root {
     --control-secondary: rgba(245, 245, 220, 0.1);
     --dark-background: rgba(0, 7, 24, 0.816);
+    --accent: rgb(0, 105, 0);
+    --enemytier01: rgba(255, 0, 0, 0.25);
+    --enemytier02: rgba(255, 0, 0, 0.5);
+    --enemytier03: rgba(255, 0, 0, 0.75);
+    --enemytier04: rgba(255, 0, 0, 0.99);
+    --enemytier05: rgba(139, 0, 0, 0.5);
+    --enemytier06: darkred;
+    --weakenemy: rgb(53, 57, 29);
 }
 body { display: flex; justify-content: center; align-items: center; overflow: hidden ;}
 
@@ -20,7 +28,7 @@ button:hover { cursor: pointer }
 }
 
 #board {
-    border: 3px solid greenyellow;
+    border: 5px solid var(--accent);
     background-color: var(--dark-background);
     display: flex; justify-content: center; align-items: center; 
     flex-wrap: wrap;
@@ -50,7 +58,7 @@ button:hover { cursor: pointer }
 }
 
 #control-panel {
-    border: 3px solid greenyellow;
+    border: 5px solid var(--accent);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -102,6 +110,26 @@ button:hover { cursor: pointer }
 #main-menu {
     height: 50%;
     margin: 10% 0px;
+    font-family: consolas;
+    overflow-y: scroll;
+}
+
+#main-menu::-webkit-scrollbar {
+    width: 7px;
+}
+#main-menu::-webkit-scrollbar-track {
+    background: var(--dark-background);
+}
+#main-menu::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+#main-menu div {
+    border: 1px dashed var(--control-secondary);
+    font-size: 75%;
+    padding: 1px;
+    transition: all 2000ms ease;
 }
 
 #menu-btn {
@@ -124,19 +152,17 @@ button:hover { cursor: pointer }
 
 #up-btn { top: 0 } #right-btn { right: 0 } #down-btn { bottom: 0 } #left-btn { left: 0 }
 
-
-
-/* DIRECTIONS */
-
-/* .up { bottom: 100% } .down { top: 100% } .right { left: 100% } .left { right: 100% } */
-
 /* ACTOR TYPES */
 
 .actor-type-player { background-color: purple ; border-radius: 30% }
-.actor-type-enemyo1 { background-color: red; color: black }
+.actor-type-enemyo1 { background-color: var(--enemytier01); color: var(--weakenemy) ; border: var(--enemytier02) 5px solid; }
+.actor-type-enemyo2 { background-color: var(--enemytier02); color: var(--weakenemy) ; border: var(--enemytier03) 5px solid; }
+.actor-type-enemyo3 { background-color: var(--enemytier03); color: var(--dark-background) ; border: var(--enemytier04) 5px solid; }
+.actor-type-enemyo4 { background-color: var(--enemytier04); color: var(--dark-background) ; border: var(--enemytier05) 5px solid; }
+.actor-type-enemyo5 { background-color: var(--enemytier05); color: var(--dark-background) ; border: var(--enemytier06) 5px solid; }
+.actor-type-enemyo6 { background-color: var(--enemytier06); color: var(--dark-background) ; border: var(--dark-background) 5px solid; }
 
 /* BOARD SPACE TYPES */
-
 
 .type-safe { background-color: rgba(0, 128, 0, 0.521); border-color: darkgreen; }
 .type-init { color: gold }
@@ -145,3 +171,10 @@ button:hover { cursor: pointer }
 .type-split { border-color: orange }
 .type-good-block { background-color: rgba(0, 0, 255, 0.312); border-color: rgba(0, 255, 255, 0.312); }
 .type-walkable { background-color: rgba(210, 151, 0, 0.496); border-color: rgba(124, 56, 0, 0.693); }
+
+/* TEXT TYPES */
+
+.log-type-normal { color: white }
+.log-type-danger { background-color: rgba(255, 0, 0, 0.55); font-weight: bold; } 
+.log-type-safe { background-color: rgba(0, 128, 0, 0.55); color: white; font-weight: bold; }
+.log-type-shop { background-color: rgba(255, 255, 69, 0.55); color: royalblue; font-weight: bold }

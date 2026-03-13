@@ -40,3 +40,28 @@ export class Board {
     }
 }
 
+export function addLog(message,type='normal',speed='fast') {
+    message = '> ' + message;
+    let textBody = document.createElement("div");
+    let log = document.getElementById("main-menu");
+    let typeSpeed = 0;
+    log.appendChild(textBody);
+    switch(speed) {
+        case 'slow':
+            typeSpeed = 120;
+            break;
+        case 'fast':
+            typeSpeed = 50;
+            break;
+        case 'instant':
+            typeSpeed = 20;
+            break;
+        default: typeSpeed = 50;
+    }
+    textBody.classList.add(`log-type-${type}`);
+    message.split('').forEach((e,i) => {
+        setTimeout(() => {
+            textBody.innerHTML += e
+        },typeSpeed*i)
+    });
+}
