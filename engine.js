@@ -3,6 +3,7 @@ export class Board {
     constructor(size=168,difficulty='Easy') {
         this.size = size;
         this.difficulty = difficulty[0];
+        this.roster = [];
     }
     addStore(path=[]) {
         path.forEach(e => { document.getElementById(`blockid${e}`).classList.add('type-store')});
@@ -27,14 +28,16 @@ export class Board {
         if (init) {
             let initBlock = document.getElementById(`blockid${init}`);
             initBlock.classList.add('type-init');
-            new Actor('Player',init);
+            let newactor = new Actor('Player',init);
+            this.roster.push(newactor);
         } 
         else {
             console.log('Missing: Starting Block');
         }
         if (enemies) {
             enemies.forEach(e => {
-                new Actor(e.name,e.spawn);
+                let newactor = new Actor(e.name,e.spawn);
+                this.roster.push(newactor);
             })
         } 
     }

@@ -5,11 +5,12 @@
     --enemytier01: rgba(255, 0, 0, 0.25);
     --enemytier02: rgba(255, 0, 0, 0.5);
     --enemytier03: rgba(255, 0, 0, 0.75);
-    --enemytier04: rgba(255, 0, 0, 0.99);
-    --enemytier05: rgba(139, 0, 0, 0.5);
+    --enemytier04: rgba(115, 0, 0, 0.99);
+    --enemytier05: rgba(217, 40, 0, 0.9);
     --enemytier06: darkred;
     --weakenemy: rgb(53, 57, 29);
 }
+
 body { display: flex; justify-content: center; align-items: center; overflow: hidden ;}
 
 button:hover { cursor: pointer }
@@ -22,10 +23,7 @@ button:hover { cursor: pointer }
     z-index: 20;
 }
 
-.actor:hover {
-    cursor: pointer;
-    box-shadow: white 0px 0px 10px 1px;
-}
+.actor:hover { cursor: pointer; box-shadow: white 0px 0px 10px 1px }
 
 #board {
     border: 5px solid var(--accent);
@@ -49,13 +47,11 @@ button:hover { cursor: pointer }
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
-    font-weight: bold; color: rgba(245, 245, 245, 0.2);
+    font-family: impact; font-size: 120%; color: rgba(245, 245, 245, 0.2);
     position: relative;
 }
 
-.block * {
-    position: absolute;
-}
+.block * { position: absolute }
 
 #control-panel {
     border: 5px solid var(--accent);
@@ -95,7 +91,7 @@ button:hover { cursor: pointer }
     -webkit-text-stroke: 1px grey;
 }
 
-.hidden { position: relative; transform: translateY(100%); opacity: 0 ; height: 0 }
+.hidden { position: relative; transform: translateY(100%); opacity: 0; height: 0 }
 
 #hidden-menu { bottom: 50% ; height: 50% }
 
@@ -114,12 +110,8 @@ button:hover { cursor: pointer }
     overflow-y: scroll;
 }
 
-#main-menu::-webkit-scrollbar {
-    width: 7px;
-}
-#main-menu::-webkit-scrollbar-track {
-    background: var(--dark-background);
-}
+#main-menu::-webkit-scrollbar { width: 7px }
+#main-menu::-webkit-scrollbar-track { background: var(--dark-background) }
 #main-menu::-webkit-scrollbar-thumb {
     background: var(--accent);
     border-radius: 10px;
@@ -146,26 +138,24 @@ button:hover { cursor: pointer }
     -webkit-text-stroke: 1px grey;
 }
 
-#menu-btn.showing {
-    transform: translateY(-1100%);
-}
+#menu-btn.showing { transform: translateY(-1100%) }
 
 #up-btn { top: 0 } #right-btn { right: 0 } #down-btn { bottom: 0 } #left-btn { left: 0 }
 
 /* ACTOR TYPES */
 
-.actor-type-player { background-color: purple ; border-radius: 30% }
+.actor-type-player { background-color: purple ; border-radius: 30% ; padding: 2px; color: gold }
 .actor-type-enemyo1 { background-color: var(--enemytier01); color: var(--weakenemy) ; border: var(--enemytier02) 5px solid; }
 .actor-type-enemyo2 { background-color: var(--enemytier02); color: var(--weakenemy) ; border: var(--enemytier03) 5px solid; }
 .actor-type-enemyo3 { background-color: var(--enemytier03); color: var(--dark-background) ; border: var(--enemytier04) 5px solid; }
-.actor-type-enemyo4 { background-color: var(--enemytier04); color: var(--dark-background) ; border: var(--enemytier05) 5px solid; }
-.actor-type-enemyo5 { background-color: var(--enemytier05); color: var(--dark-background) ; border: var(--enemytier06) 5px solid; }
+.actor-type-enemyo4 { background-color: var(--enemytier04); color: red ; border: var(--enemytier05) 5px solid; }
+.actor-type-enemyo5 { background-color: var(--enemytier05); color: red ; border: var(--enemytier06) 5px solid; -webkit-text-stroke: 2px var(--enemytier06);}
 .actor-type-enemyo6 { background-color: var(--enemytier06); color: var(--dark-background) ; border: var(--dark-background) 5px solid; }
 
 /* BOARD SPACE TYPES */
 
 .type-safe { background-color: rgba(0, 128, 0, 0.521); border-color: darkgreen; }
-.type-init { color: gold }
+.type-init { -webkit-text-stroke: 2px white }
 .type-store { background-color: rgba(255, 255, 0, 0.54); border-color: royalblue; }
 
 .type-split { border-color: orange }

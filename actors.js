@@ -22,22 +22,27 @@ export class Actor {
             console.log('actor',actor);
             spawnpoint.appendChild(actor);
             this.current = spawn;
+            document.cookie = `name=player;current=${this.current};expires=${new Date().getTime += 600*1000}`;
+            console.log(document.cookie)
         } else {
             console.log(`Missing: Actor '${this.type.name}' Spawning Point`);
         }
     }
-    getDirections(current) {
-        let valid = [];
-        
-    }
 }
 
 export const ActorProfiles = {
-    Player: { id: 'Player', name: '*', hp: 10 , power: 0 , stamina: 10, maxStamina: 20, hidden: false, immune: false },
+    Player: { id: 'Player', name: 'Deondre', hp: 10 , power: 0 , stamina: 10, maxStamina: 20, hidden: false, immune: false },
     Enemy01: { id: 'EnemyO1', name: 'Grunt', hp: 1 , power: 1 , stamina: 1, maxStamina: 2, hidden: false, immune: false },
     Enemy02: { id: 'EnemyO2', name: 'Scout', hp: 1 , power: 2 , stamina: 1, maxStamina: 2, hidden: false, immune: false },
     Enemy03: { id: 'EnemyO3', name: 'Sniper', hp: 1 , power: 2 , stamina: 1, maxStamina: 2, hidden: false, immune: false },
     Enemy04: { id: 'EnemyO4', name: 'Elite', hp: 1 , power: 3 , stamina: 1, maxStamina: 2, hidden: false, immune: false },
     Enemy05: { id: 'EnemyO5', name: 'Boss', hp: 1 , power: 3 , stamina: 1, maxStamina: 2, hidden: false, immune: false },
     Enemy06: { id: 'EnemyO6', name: 'Leader', hp: 1 , power: 3 , stamina: 1, maxStamina: 2, hidden: false, immune: false },
+}
+
+export function moveActor(actor,direction='up',next=null) {
+    let currentBlockId = actor.current;
+    let actorBody = document.getElementById(`blockid${currentBlockId}`).children[0];
+    document.getElementById(`blockid${next}`).appendChild(actorBody);
+    actor.current = next;
 }
